@@ -35,15 +35,32 @@ const POSTS = [
 export default function PostListScreen({ navigation }: Props) {
   function renderItem({ item }: { item: (typeof POSTS)[number] }) {
     return (
-      <>
-        {/* Replace this with your code here for each item to render (Use Pressable Component) */}
-      </>
+      <Pressable
+        style={({ pressed }) => [
+          styles.item,
+          pressed && styles.itemPressed
+        ]}
+        onPress={() => {
+          navigation.navigate('PostDetail', {
+            postId: item.id,
+            title: item.title,
+            content: item.content,
+          });
+        }}
+      >
+        <Text>{item.title}</Text>
+      </Pressable>
     );
   }
 
   return (
     <View style={styles.container}>
-      {/* Replace this with your code to render the list of items */}
+      <FlatList
+        data={POSTS}
+        renderItem={renderItem}
+        keyExtractor={(item) => item.id}
+        style={styles.list}
+      />
     </View>
   );
 }
